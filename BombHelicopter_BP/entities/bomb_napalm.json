@@ -1,0 +1,58 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "bhel:napalm_bomb",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["bomb"] },
+      "minecraft:collision_box": { "width": 0.4, "height": 0.4 },
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "on_hit": {
+          "spawn_area_cloud": {
+            "radius": 4,
+            "radius_on_use": 0,
+            "duration": 12,
+            "potion": -1,
+            "particle": "largeexplode",
+            "color": [255, 130, 0]
+          },
+          "ignite": true,
+          "spawn_chance": {
+            "first_block_percent": 100,
+            "chance_value": 1
+          }
+        },
+        "power": 2.0,
+        "gravity": 0.06,
+        "anchor": 1,
+        "offset": [0, -0.2, 0]
+      },
+      "minecraft:timer": {
+        "time": 10.0,
+        "looping": false,
+        "time_down_event": { "event": "bhel:fallback_explode" }
+      }
+    },
+    "component_groups": {
+      "bhel:boom": {
+        "minecraft:explode": {
+          "fuse_length": 0,
+          "fuse_lit": true,
+          "power": 3,
+          "causes_fire": true,
+          "destroy_affected_by_griefing": true
+        }
+      }
+    },
+    "events": {
+      "bhel:fallback_explode": {
+        "add": { "component_groups": ["bhel:boom"] }
+      }
+    }
+  }
+}

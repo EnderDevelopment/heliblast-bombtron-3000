@@ -1,0 +1,48 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "bhel:cluster_bomb",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["bomb"] },
+      "minecraft:collision_box": { "width": 0.4, "height": 0.4 },
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "on_hit": {
+          "definition_event": {
+            "event_trigger": { "event": "bhel:burst", "target": "self" }
+          }
+        },
+        "power": 1.6,
+        "gravity": 0.07,
+        "anchor": 1,
+        "offset": [0, -0.2, 0]
+      },
+      "minecraft:timer": {
+        "time": 10.0,
+        "looping": false,
+        "time_down_event": { "event": "bhel:burst" }
+      }
+    },
+    "component_groups": {
+      "bhel:boom": {
+        "minecraft:explode": {
+          "fuse_length": 0,
+          "fuse_lit": true,
+          "power": 3,
+          "causes_fire": false,
+          "destroy_affected_by_griefing": true
+        }
+      }
+    },
+    "events": {
+      "bhel:burst": {
+        "add": { "component_groups": ["bhel:boom"] }
+      }
+    }
+  }
+}

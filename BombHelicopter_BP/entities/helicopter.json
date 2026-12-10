@@ -1,0 +1,49 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "bhel:helicopter",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["helicopter", "vehicle", "mob"] },
+      "minecraft:health": { "value": 60, "max": 60 },
+      "minecraft:collision_box": { "width": 1.6, "height": 1.4 },
+      "minecraft:physics": {},
+      "minecraft:pushable": { "is_pushable": true },
+      "minecraft:knockback_resistance": { "value": 1.0 },
+      "minecraft:movement": { "value": 0.28 },
+      "minecraft:navigation.hover": {
+        "can_path_over_water": true,
+        "can_sink": false,
+        "can_pass_doors": false,
+        "can_walk": false,
+        "can_swim": false,
+        "can_walk_on_lava": false,
+        "can_breach": false
+      },
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "family_types": ["player"],
+        "interact_text": "action.interact.ride",
+        "seats": [
+          { "position": [0.0, 0.8, 0.0], "lock_rider_rotation": false }
+        ]
+      },
+      "minecraft:input_ground_controlled": {},
+      "minecraft:item_controllable": {
+        "control_items": "minecraft:iron_ingot"
+      },
+      "minecraft:can_fly": {},
+      "minecraft:balloonable": {},
+      "minecraft:loot": { "table": "loot_tables/entities/empty.json" },
+      "minecraft:despawn": { "despawn_from_distance": false },
+      "minecraft:nameable": {},
+      "minecraft:leashable": {}
+    },
+    "component_groups": {},
+    "events": {}
+  }
+}

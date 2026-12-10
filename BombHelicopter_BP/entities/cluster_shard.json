@@ -1,0 +1,51 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "bhel:cluster_shard",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["bomb"] },
+      "minecraft:collision_box": { "width": 0.2, "height": 0.2 },
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "on_hit": {
+          "explode": {
+            "fuse_length": 0,
+            "fuse_lit": true,
+            "power": 2,
+            "causes_fire": false,
+            "destroy_affected_by_griefing": true
+          }
+        },
+        "power": 1.2,
+        "gravity": 0.09,
+        "anchor": 1
+      },
+      "minecraft:timer": {
+        "time": 5.0,
+        "looping": false,
+        "time_down_event": { "event": "bhel:fallback_explode" }
+      }
+    },
+    "component_groups": {
+      "bhel:boom": {
+        "minecraft:explode": {
+          "fuse_length": 0,
+          "fuse_lit": true,
+          "power": 2,
+          "causes_fire": false,
+          "destroy_affected_by_griefing": true
+        }
+      }
+    },
+    "events": {
+      "bhel:fallback_explode": {
+        "add": { "component_groups": ["bhel:boom"] }
+      }
+    }
+  }
+}
